@@ -180,9 +180,9 @@ footer a{overflow-wrap:anywhere;padding-block:8px}
     </figure>
   </div>
   <div class="facts named six">
-    <div><h3>Speed</h3><p class="big">421 → 82 ms</p><p>Cut the median time per update. Reused travel times removed 47% of map calls, and continuing from the last route made the search 2.3 to 2.5 times faster.</p></div>
-    <div><h3>Which jobs fit</h3><p class="big">−17% distance</p><p>Shortened routes by filtering out jobs that cannot fit in the shift. On a day of real data, almost as many jobs were still planned.</p></div>
-    <div><h3>No map server</h3><p class="big">37% → 3% off</p><p>Cut the distance error when the map server is down, with a table learned from 233,470 pairs of places.</p></div>
+    <div><h3>Speed</h3><p class="big">421 → 82 ms</p><p>Cut the median time per update, mostly by calling the map server less. Continuing from the last route also made the search 2.3 to 2.5 times faster.</p></div>
+    <div><h3>Cached distances</h3><p class="big">1,371 → 502 ms</p><p>Cut the average time to re-plan when a technician moves, by reusing road distances. Map calls fell 47%, and the routes stayed the same.</p></div>
+    <div><h3>Cached routes</h3><p class="big">14% → 47% hits</p><p>Answered more app requests with a route already computed, which cut solver time by 26% in a simulation.</p></div>
     <div><h3>Late appointments</h3><p class="big">266 → 204</p><p>Reduced dropped late jobs by comparing 14 rules on 400 working days. The chosen rule adds 6% overtime.</p></div>
     <div><h3>Memory</h3><p class="big">11–17× smaller</p><p>Compressed the job lists cached in Redis without losing data. Peak service memory also fell from 1,015 to 726 MB.</p></div>
     <div><h3>Throughput and recovery</h3><p class="big">1.4 → 5.3 per s</p><p>One worker now handles almost four times as many job updates. No update was lost in nine failure tests, such as Redis, Kafka or the map server going down.</p></div>
@@ -201,9 +201,9 @@ footer a{overflow-wrap:anywhere;padding-block:8px}
     <p><b>Production day.</b> Rounded from the service’s own counts. The 20 ms covers only requests that needed a new calculation. Nine in ten finished within about 0.7 s.</p>
     <p><b>Perfect days.</b> 90 synthetic days of 13 to 15 jobs, small enough to solve exactly. Under 50 ms on average, with 400 rounds. The current version runs 1,000 rounds and matched 30 of 40 other days.</p>
     <p><b>Why LNS.</b> On 40 more days, choosing the optional jobs with LNS instead of local insertion raised perfect plans from 9 to 33. On 45-job days the gap to a long reference run fell from 59 to 13 points, but the time rose from 104 to 521 ms.</p>
-    <p><b>Speed.</b> 150 real technicians replayed on one CPU. The 95th percentile fell from 2.2 s to 0.8 s. The 47% comes from a separate replay.</p>
+    <p><b>Speed.</b> 150 real technicians replayed on one CPU. The 95th percentile fell from 2.2 s to 0.8 s.</p>
     <p><b>Late appointments.</b> Simulated on 400 technician-days. The rule also means 2.5% fewer invoice and collection jobs.</p>
-    <p><b>Distance and maps.</b> The 17% uses straight-line distances, and the old version also planned jobs past the end of the shift. The 3% was measured on 93 technicians.</p>
+    <p><b>Caches.</b> Re-planning was timed on 185 real technicians, and all 164 routes that could be compared were identical. The 47% fewer map calls come from a separate replay of 421 messages. The route cache was simulated on 10,906 production results. In 5.1% of its hits, a fresh calculation would have picked a different next job.</p>
     <p><b>Memory and load.</b> Peak memory over five minutes at 30 messages a second. The failure tests used simulated servers and real job lists, and some messages had to be processed again.</p>
     <p><b>Two more rejected ideas.</b> Skipping technicians who stand still would have helped only 0.2% of 34,264 messages. Learning job times from data raised on-time jobs by 0.7 points, which could be chance.</p>
     <p><b>Still open.</b> Whether the routes beat the technicians’ own choices. That needs an A/B test in the field.</p>
