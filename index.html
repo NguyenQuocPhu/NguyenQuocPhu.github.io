@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nguyễn Quốc Phú</title>
-<meta name="claude:search" content="Portfolio page of six AI and systems projects. It opens with name, job title and an index that shows dates and one result per project, then a playable route-planning map where you drag a job and three planners re-plan the day. Three main projects state the problem, role, results and trade-offs; three smaller ones follow in columns. Cobalt blue and yellow, road-sign lettering.">
-<meta name="description" content="Six projects: route planning, data agents, speech recognition, LLM serving, speech synthesis and GPU kernels.">
+<meta name="claude:search" content="Portfolio page in Vietnamese of six AI and systems projects. It opens with name, job title and an index that shows dates and one result per project, then a playable route-planning map where you drag a job and three planners re-plan the day. Three main projects state the problem, role, results and trade-offs; three smaller ones follow in columns. Cobalt blue and yellow, road-sign lettering.">
+<meta name="description" content="Sáu dự án: xếp tuyến đường, agent phân tích dữ liệu, nhận dạng giọng nói, chạy LLM, tổng hợp giọng nói và kernel GPU.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
@@ -17,7 +17,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd,figure,ol{margin:0;padding:0}ul,ol{list-style:none}
 h1{font-weight:800;font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:-.025em}
-h2{font-weight:800;font-size:clamp(31px,4.2vw,52px);line-height:1.06;letter-spacing:-.02em;max-width:19ch;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(31px,4.2vw,52px);line-height:1.16;letter-spacing:-.02em;max-width:19ch;text-wrap:balance}
 h3{font-weight:800;font-size:23px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
 p{max-width:64ch;text-wrap:pretty}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
@@ -116,27 +116,27 @@ footer a{overflow-wrap:anywhere;padding-block:8px}
   <div class="band open"><div class="in">
     <div class="bar-top"><a href="https://github.com/NguyenQuocPhu">GitHub</a><a href="#contact">Email</a></div>
     <h1>Nguyễn Quốc Phú</h1>
-    <p class="title"><b>AI Engineer Intern at FPT Telecom.</b> I make planning, speech and language-model systems faster and more accurate, and I measure the results.</p>
-    <nav aria-label="Projects"><ol id="index"></ol></nav>
+    <p class="title"><b>Thực tập sinh AI Engineer tại FPT Telecom.</b> Tôi làm cho hệ thống xếp lịch, giọng nói và mô hình ngôn ngữ chạy nhanh hơn, chính xác hơn, và đo lại kết quả bằng số.</p>
+    <nav aria-label="Các dự án"><ol id="index"></ol></nav>
   </div></div>
   <section id="routing" class="split">
     <div class="who">
-      <h2>Routing engine for thousands of technicians</h2>
-      <p class="when"><b>Sep 2026 – now</b> FPT Telecom</p>
-      <p>Each technician has jobs with promised times, priorities and a shift that ends. The engine picks the jobs that fit, puts them in order, and plans again when something changes.</p>
-      <p><b>My role:</b> main developer. A colleague wrote the first Python service, and DevOps runs Kafka, Redis and the deployment.</p>
+      <h2>Xếp lịch và tuyến&nbsp;đường cho hàng&nbsp;nghìn kỹ&nbsp;thuật&nbsp;viên</h2>
+      <p class="when"><b>9/2026 – nay</b> FPT Telecom</p>
+      <p>Mỗi kỹ thuật viên có một danh sách việc, mỗi việc có giờ hẹn và mức ưu tiên riêng, và ca làm thì có giờ kết thúc. Hệ thống chọn những việc làm kịp, xếp thứ tự, rồi tính lại khi có thay đổi.</p>
+      <p><b>Vai trò:</b> lập trình viên chính. Một đồng nghiệp viết bản dịch vụ Python đầu tiên, còn đội DevOps vận hành Kafka, Redis và việc triển khai.</p>
       <fieldset>
-        <legend>Try the problem. Pick a planner, or drag a job.</legend>
+        <legend>Thử giải bài toán: chọn một cách xếp, hoặc kéo một việc sang chỗ khác.</legend>
         <div id="plans"></div>
       </fieldset>
-      <div class="acts"><button id="reset" type="button">Reset the day</button><span id="took" aria-live="polite"></span></div>
+      <div class="acts"><button id="reset" type="button">Đặt lại từ đầu</button><span id="took" aria-live="polite"></span></div>
     </div>
     <div class="map">
-      <svg id="city" role="group" aria-label="City grid with nine jobs and the planned route"></svg>
+      <svg id="city" role="group" aria-label="Bản đồ ô phố với chín việc và tuyến đường đã xếp"></svg>
       <div class="day">
         <div class="strip" id="strip" aria-hidden="true"></div>
         <div class="hours" aria-hidden="true"><span>8:00</span><span>10:00</span><span>12:00</span><span>14:00</span><span>16:00</span><span id="end">18:00</span></div>
-        <p style="font-size:14px;margin-top:8px">A small demo with made-up jobs, not the company’s engine.</p>
+        <p style="font-size:14px;margin-top:8px">Bản minh hoạ nhỏ với dữ liệu tự đặt, không phải hệ thống của công ty.</p>
       </div>
     </div>
   </section>
@@ -144,192 +144,189 @@ footer a{overflow-wrap:anywhere;padding-block:8px}
 
 <main>
 <section class="band"><div class="in">
-  <h3>One day in production, 24 November 2026</h3>
+  <h3>Một ngày chạy thật, 24/11/2026</h3>
   <div class="scale">
-    <div><p class="big">~400K</p><p>route requests from the technicians’ app</p></div>
-    <div><p class="big">~144K</p><p>Kafka messages about jobs and technicians</p></div>
-    <div><p class="big">~4,800</p><p>technicians in the field</p></div>
-    <div><p class="big">20 ms</p><p>median time to compute a route, 2.6 s at the 99th percentile (28 November)</p></div>
+    <div><p class="big">~400.000</p><p>lượt app của kỹ thuật viên hỏi tuyến đường</p></div>
+    <div><p class="big">~144.000</p><p>tin nhắn Kafka về công việc và kỹ thuật viên</p></div>
+    <div><p class="big">~4.800</p><p>kỹ thuật viên đang đi làm</p></div>
+    <div><p class="big">20 ms</p><p>thời gian tính một tuyến (trung vị); 99% lượt tính xong trong 2,6 giây (đo ngày 28/11)</p></div>
   </div>
   <div class="next">
-    <h3>What happens when a job changes</h3>
+    <h3>Khi một công việc thay đổi</h3>
     <ol class="flow">
-      <li><b>Receive</b><i>Kafka</i>A new job or a technician’s move arrives as a message. Messages for the same technician are merged.</li>
-      <li><b>Measure</b><i>OSRM map server</i>Look up road distances between stops, and reuse the ones already known.</li>
-      <li><b>Choose</b><i>C++20 engine</i>Leave out jobs that cannot fit in the shift.</li>
-      <li><b>Order</b><i>C++20 engine</i>Search for the best route, starting from the last one. Keeping appointments ranks above fitting in urgent extra jobs.</li>
-      <li><b>Deliver</b><i>Redis, Kafka, FastAPI</i>Store the route and send it out. The app asks for it through an API.</li>
+      <li><b>Nhận</b><i>Kafka</i>Việc mới hoặc vị trí mới của kỹ thuật viên gửi đến dưới dạng tin nhắn. Các tin của cùng một người được gộp lại.</li>
+      <li><b>Đo đường</b><i>Máy chủ bản đồ OSRM</i>Lấy khoảng cách đường đi giữa các điểm, dùng lại những khoảng cách đã biết.</li>
+      <li><b>Chọn việc</b><i>Lõi C++20</i>Loại những việc không thể làm kịp trong ca.</li>
+      <li><b>Xếp thứ tự</b><i>Lõi C++20</i>Tìm tuyến tốt nhất, bắt đầu từ tuyến trước đó. Giữ đúng giờ hẹn được ưu tiên hơn việc chen thêm việc gấp.</li>
+      <li><b>Trả kết quả</b><i>Redis, Kafka, FastAPI</i>Lưu tuyến rồi gửi đi. App lấy tuyến qua API.</li>
     </ol>
   </div>
   <div class="two after">
     <div class="stack-gap">
-      <h3>The solver: from local search to LNS</h3>
+      <h3>Thuật toán: từ tìm kiếm cục bộ đến LNS</h3>
       <ul class="did">
-        <li><b>Solved small days with dynamic programming.</b> It covers every combination of jobs, so each extra job doubles the work. It stops at 12.</li>
-        <li><b>Replaced local search with LNS on busier days.</b> Small swaps got stuck. Large-neighbourhood search (LNS) removes a group of jobs and rebuilds the day, which raised perfect plans from 9 to 58 of 90.</li>
-        <li><b>Refined LNS routes with dynamic programming.</b> It works through the route in short windows and fixes the order inside each one.</li>
+        <li><b>Dùng quy hoạch động cho ngày ít việc.</b> Cách này xét mọi tổ hợp công việc, nên mỗi việc thêm vào làm khối lượng tính tăng gấp đôi. Giới hạn là 12 việc.</li>
+        <li><b>Thay tìm kiếm cục bộ bằng LNS cho ngày nhiều việc.</b> Đổi chỗ từng việc một dễ bị kẹt. LNS (tìm kiếm lân cận lớn) gỡ ra cả nhóm việc rồi xếp lại, nâng số ngày xếp tối ưu từ 9 lên 58 trên 90.</li>
+        <li><b>Tinh chỉnh tuyến của LNS bằng quy hoạch động.</b> Thuật toán đi dọc tuyến theo từng đoạn ngắn và sửa lại thứ tự trong mỗi đoạn.</li>
       </ul>
       <p class="tags">C++20, Python, Kafka, Redis, OSRM</p>
     </div>
     <figure>
-      <h3>Test days planned perfectly</h3>
+      <h3>Số ngày thử được xếp tối ưu</h3>
       <div class="dots" style="margin-top:18px">
-        <div><p class="big">9 of 90</p><div class="grid" data-n="9"></div><p>Local search</p></div>
-        <div><p class="big">58 of 90</p><div class="grid" data-n="58"></div><p>LNS with dynamic programming</p></div>
+        <div><p class="big">9/90 ngày</p><div class="grid" data-n="9"></div><p>Tìm kiếm cục bộ</p></div>
+        <div><p class="big">58/90 ngày</p><div class="grid" data-n="58"></div><p>LNS kết hợp quy hoạch động</p></div>
       </div>
     </figure>
   </div>
   <div class="facts named six">
-    <div><h3>Speed</h3><p class="big">421 → 82 ms</p><p>Cut the median time per update, mostly by calling the map server less. Continuing from the last route also made the search 2.3 to 2.5 times faster.</p></div>
-    <div><h3>Cached distances</h3><p class="big">1,371 → 502 ms</p><p>Cut the average time to re-plan when a technician moves, by reusing road distances. Map calls fell 47%, and the routes stayed the same.</p></div>
-    <div><h3>Cached routes</h3><p class="big">14% → 47% hits</p><p>Answered more app requests with a route already computed, which cut solver time by 26% in a simulation.</p></div>
-    <div><h3>Late appointments</h3><p class="big">266 → 204</p><p>Reduced dropped late jobs by comparing 14 rules on 400 working days. The chosen rule adds 6% overtime.</p></div>
-    <div><h3>Memory</h3><p class="big">11–17× smaller</p><p>Compressed the job lists cached in Redis without losing data. Peak service memory also fell from 1,015 to 726 MB.</p></div>
-    <div><h3>Throughput and recovery</h3><p class="big">1.4 → 5.3 per s</p><p>One worker now handles almost four times as many job updates. No update was lost in nine failure tests, such as Redis, Kafka or the map server going down.</p></div>
+    <div><h3>Tốc độ</h3><p class="big">421 → 82 ms</p><p>Giảm thời gian trung vị cho mỗi lần cập nhật, chủ yếu nhờ gọi máy chủ bản đồ ít hơn. Tính tiếp từ tuyến trước cũng giúp bước tìm kiếm nhanh hơn 2,3 đến 2,5 lần.</p></div>
+    <div><h3>Cache khoảng cách</h3><p class="big">1.371 → 502 ms</p><p>Giảm thời gian trung bình để tính lại khi kỹ thuật viên di chuyển, nhờ dùng lại khoảng cách đường đi. Số lần gọi bản đồ giảm 47%, tuyến đường không đổi.</p></div>
+    <div><h3>Cache tuyến đường</h3><p class="big">14% → 47%</p><p>Tăng tỉ lệ yêu cầu từ app được trả ngay bằng tuyến đã tính sẵn. Trong mô phỏng, thời gian chạy thuật toán giảm 26%.</p></div>
+    <div><h3>Việc trễ hẹn</h3><p class="big">266 → 204</p><p>Giảm số việc trễ hẹn bị bỏ lại, sau khi so 14 quy tắc trên 400 ngày làm việc. Quy tắc được chọn làm tăng 6% giờ làm thêm.</p></div>
+    <div><h3>Bộ nhớ</h3><p class="big">nhỏ hơn 11–17 lần</p><p>Nén danh sách việc lưu trong Redis mà không mất dữ liệu. Bộ nhớ cao nhất của dịch vụ cũng giảm từ 1.015 xuống 726 MB.</p></div>
+    <div><h3>Tải và phục hồi</h3><p class="big">1,4 → 5,3 mỗi giây</p><p>Một worker giờ xử lý được gần gấp bốn lần số cập nhật công việc. Không mất cập nhật nào trong chín bài thử sự cố, như Redis, Kafka hay máy chủ bản đồ bị sập.</p></div>
   </div>
   <div class="two after">
-    <h3>Trade-offs, from 24 logged experiments</h3>
+    <h3>Những lần đánh đổi, từ 24 thử nghiệm có ghi chép</h3>
     <ul class="did">
-      <li><b>Rejected a shorter search.</b> 300 rounds from scratch ran 1.8 times faster, but 202 of 473 technicians got a worse route.</li>
-      <li><b>Rejected forcing every late job in.</b> It saved 148 jobs instead of 62, but overtime rose 93% instead of 6%.</li>
-      <li><b>Rejected rounded distances.</b> The cache got 6.4 times smaller, but 8 of 12 routes changed.</li>
-      <li><b>Kept a heavier LNS optional.</b> With dynamic programming in every round, the gap on 45-job days fell from 11.7 to 6.9 points in one mode, but rose from 0.33 to 0.83 in the other.</li>
+      <li><b>Không rút ngắn bước tìm kiếm.</b> Chạy 300 vòng từ đầu nhanh hơn 1,8 lần, nhưng 202 trên 473 kỹ thuật viên nhận tuyến kém hơn.</li>
+      <li><b>Không ép mọi việc trễ vào lịch.</b> Cứu được 148 việc thay vì 62, nhưng giờ làm thêm tăng 93% thay vì 6%.</li>
+      <li><b>Không làm tròn khoảng cách.</b> Cache nhỏ hơn 6,4 lần, nhưng 8 trên 12 tuyến bị thay đổi.</li>
+      <li><b>Để bản LNS nặng hơn thành tuỳ chọn.</b> Khi chạy quy hoạch động ở mọi vòng, khoảng cách tới lời giải tham chiếu ở ngày 45 việc giảm từ 11,7 xuống 6,9 điểm ở một chế độ, nhưng tăng từ 0,33 lên 0,83 ở chế độ kia.</li>
     </ul>
   </div>
-  <p class="note" style="margin-top:32px">The four numbers at the top come from production. The improvements were measured in lab replays and simulation.</p>
-  <details><summary>How it was measured</summary><div>
-    <p><b>Production day.</b> Rounded from the service’s own counts. The 20 ms covers only requests that needed a new calculation. Nine in ten finished within about 0.7 s.</p>
-    <p><b>Perfect days.</b> 90 synthetic days of 13 to 15 jobs, small enough to solve exactly. Under 50 ms on average, with 400 rounds. The current version runs 1,000 rounds and matched 30 of 40 other days.</p>
-    <p><b>Why LNS.</b> On 40 more days, choosing the optional jobs with LNS instead of local insertion raised perfect plans from 9 to 33. On 45-job days the gap to a long reference run fell from 59 to 13 points, but the time rose from 104 to 521 ms.</p>
-    <p><b>Speed.</b> 150 real technicians replayed on one CPU. The 95th percentile fell from 2.2 s to 0.8 s.</p>
-    <p><b>Late appointments.</b> Simulated on 400 technician-days. The rule also means 2.5% fewer invoice and collection jobs.</p>
-    <p><b>Caches.</b> Re-planning was timed on 185 real technicians, and all 164 routes that could be compared were identical. The 47% fewer map calls come from a separate replay of 421 messages. The route cache was simulated on 10,906 production results. In 5.1% of its hits, a fresh calculation would have picked a different next job.</p>
-    <p><b>Memory and load.</b> Peak memory over five minutes at 30 messages a second. The failure tests used simulated servers and real job lists, and some messages had to be processed again.</p>
-    <p><b>Two more rejected ideas.</b> Skipping technicians who stand still would have helped only 0.2% of 34,264 messages. Learning job times from data raised on-time jobs by 0.7 points, which could be chance.</p>
-    <p><b>Still open.</b> Whether the routes beat the technicians’ own choices. That needs an A/B test in the field.</p>
+  <p class="note" style="margin-top:32px">Bốn con số ở đầu lấy từ hệ thống đang chạy thật. Các cải tiến được đo bằng cách phát lại dữ liệu trong phòng thử và mô phỏng.</p>
+  <details><summary>Cách đo</summary><div>
+    <p><b>Ngày chạy thật.</b> Làm tròn từ số đếm của chính dịch vụ. Con số 20 ms chỉ tính những yêu cầu phải tính mới. Chín trên mười lượt xong trong khoảng 0,7 giây.</p>
+    <p><b>Ngày xếp tối ưu.</b> 90 ngày giả lập có 13 đến 15 việc, đủ nhỏ để tìm ra lời giải tối ưu mà so. Trung bình dưới 50 ms, với 400 vòng. Bản hiện tại chạy 1.000 vòng và đạt tối ưu ở 30 trên 40 ngày khác.</p>
+    <p><b>Vì sao chọn LNS.</b> Trên 40 ngày khác nữa, chọn việc tuỳ ý bằng LNS thay vì chèn cục bộ nâng số ngày tối ưu từ 9 lên 33. Ở ngày 45 việc, khoảng cách tới một lần chạy dài để tham chiếu giảm từ 59 xuống 13 điểm, nhưng thời gian tăng từ 104 lên 521 ms.</p>
+    <p><b>Tốc độ.</b> Phát lại dữ liệu của 150 kỹ thuật viên thật trên một CPU. Mốc 95% số lượt giảm từ 2,2 giây xuống 0,8 giây.</p>
+    <p><b>Việc trễ hẹn.</b> Mô phỏng trên 400 ngày công của kỹ thuật viên. Quy tắc này cũng làm giảm 2,5% số việc hoá đơn và thu tiền.</p>
+    <p><b>Cache.</b> Thời gian tính lại đo trên 185 kỹ thuật viên thật, và cả 164 tuyến so sánh được đều giống hệt nhau. Con số giảm 47% lần gọi bản đồ đến từ một lần phát lại riêng với 421 tin nhắn. Cache tuyến đường được mô phỏng trên 10.906 kết quả thật. Trong 5,1% số lần trúng cache, nếu tính lại thì việc kế tiếp sẽ khác.</p>
+    <p><b>Bộ nhớ và tải.</b> Bộ nhớ cao nhất trong năm phút với 30 tin nhắn mỗi giây. Các bài thử sự cố dùng máy chủ giả lập và danh sách việc thật, và một số tin nhắn phải xử lý lại.</p>
+    <p><b>Hai ý tưởng khác đã loại.</b> Bỏ qua kỹ thuật viên đang đứng yên chỉ giúp được 0,2% trong 34.264 tin nhắn. Học thời gian làm việc từ dữ liệu chỉ tăng tỉ lệ đúng hẹn 0,7 điểm, có thể do ngẫu nhiên.</p>
+    <p><b>Chưa trả lời được.</b> Tuyến của hệ thống có tốt hơn cách kỹ thuật viên tự chọn hay không. Muốn biết phải thử A/B ngoài thực tế.</p>
   </div></details>
 </div></section>
 
 <section class="band mist" id="agent"><div class="in">
   <div class="two">
     <div class="stack-gap">
-      <h2>Data analyst agent built on RLM</h2>
-      <p class="when"><b>Sep – Nov 2026</b> FPT Telecom</p>
-      <p class="lead">A general chat agent loses track of data in long analyses. Turned it into a data analyst with the idea of Recursive Language Models (RLM): tables stay in Python, and the model explores them by writing code.</p>
-      <p><b>My role:</b> built the data analysis, memory and evaluation. The base agent framework is not mine.</p>
+      <h2>Agent phân&nbsp;tích dữ&nbsp;liệu theo hướng&nbsp;RLM</h2>
+      <p class="when"><b>9 – 11/2026</b> FPT Telecom</p>
+      <p class="lead">Agent chat thông thường dễ lạc mất dữ liệu khi phân tích dài. Tôi biến nó thành chuyên viên phân tích dữ liệu theo ý tưởng Recursive Language Models (RLM): bảng nằm trong Python, mô hình viết code để khám phá.</p>
+      <p><b>Vai trò:</b> làm phần phân tích dữ liệu, bộ nhớ và đánh giá.</p>
       <p class="tags">RLM, TypeScript, Python, OpenViking, Qwen 35B</p>
     </div>
     <figure class="bars">
-      <h3>Multi-turn analyses passed</h3>
-      <div class="bars thin" data-bars='[["Earlier RLM agent",80,"8 of 10"],["My first version",20,"2 of 10"],["My final version",100,"10 of 10",1]]'></div>
-      <h3>Earlier results recalled in long chats</h3>
-      <div class="bars thin" data-bars='[["Without memory",22.7,"23%"],["With memory",81.3,"81%",1]]'></div>
+      <h3>Bài phân tích nhiều lượt làm đúng</h3>
+      <div class="bars thin" data-bars='[["Agent RLM trước đó",80,"8/10"],["Bản đầu của tôi",20,"2/10"],["Bản cuối của tôi",100,"10/10",1]]'></div>
+      <h3>Nhớ lại kết quả cũ trong hội thoại dài</h3>
+      <div class="bars thin" data-bars='[["Không có bộ nhớ",22.7,"23%"],["Có bộ nhớ",81.3,"81%",1]]'></div>
     </figure>
   </div>
   <div class="facts named">
-    <div><h3>RLM data analysis</h3><p class="big">17 → 1</p><p>Cut file reloads in a 12-turn analysis by keeping cleaned tables in Python between questions. The prompt is also half as long.</p></div>
-    <div><h3>Long-term memory</h3><p class="big">20 → 60%</p><p>Raised the score on a LongMemEval sample by testing how often to save memories. Every 8k tokens worked best.</p></div>
-    <div><h3>Evaluation</h3><p class="big">52 tasks</p><p>Built a benchmark that runs on the live system. It mixes public questions with traps from real failures.</p></div>
+    <div><h3>Phân tích dữ liệu kiểu RLM</h3><p class="big">17 → 1</p><p>Giảm số lần đọc lại file trong một phân tích 12 lượt, nhờ giữ bảng đã làm sạch trong Python giữa các câu hỏi. Prompt cũng ngắn đi một nửa.</p></div>
+    <div><h3>Bộ nhớ dài hạn</h3><p class="big">20 → 60%</p><p>Tăng điểm trên một mẫu của LongMemEval bằng cách thử nhiều nhịp lưu ký ức. Lưu mỗi 8 nghìn token cho kết quả tốt nhất.</p></div>
+    <div><h3>Đánh giá</h3><p class="big">52 bài</p><p>Xây bộ đánh giá chạy thẳng trên hệ thống thật, trộn câu hỏi công khai với các bẫy lấy từ lỗi từng gặp.</p></div>
   </div>
-  <details><summary>How it was measured</summary><div>
-    <p><b>RLM.</b> The idea comes from Zhang, Kraska and Khattab. I moved it from an earlier RLM agent onto the company’s framework, and left out the recursive model calls. I have no head-to-head test against the plain chat agent.</p>
-    <p><b>Multi-turn analyses.</b> The earlier agent’s own test: ten conversations of three questions, one run per version, against its saved score. The gain came from fixing lost answers, adding libraries, limiting steps and rewriting the prompt. On its production test the earlier agent is still ahead, 25 of 25 against 21, partly because mine has no database tool.</p>
-    <p><b>Memory.</b> Seven long chats with 128 DABench questions, all asked again at the end, one run per version. Recall rose from 29 to 104. Chats took 29% less time and 8% more tokens, and analysis accuracy did not change measurably.</p>
-    <p><b>LongMemEval.</b> Twenty questions, one run per setting: 20% without memory, then 25%, 50% and 60% when saving every 16k, 12k and 8k tokens. Many saves failed in the 16k run, so that score may be too low. Saving more often also costs far more tokens.</p>
-    <p><b>Tokens and reloads.</b> One 12-turn chat, from 19.8k to 9.9k tokens in the final version. The model sees 24k tokens at most, so old turns fold into short notes. Three earlier versions measured 12.2k to 13.5k tokens. Notes carry the results because in 820 saved chats the model was told 271 times how to look them up, and never did.</p>
-    <p><b>Evaluation.</b> Questions from InfiAgent-DABench and DABStep, plus our own, with exact answers. On 16 October, 107 of 134 runs passed. DABStep, the hardest set, passed 3 of 21.</p>
+  <details><summary>Cách đo</summary><div>
+    <p><b>RLM.</b> Ý tưởng của Zhang, Kraska và Khattab. Tôi chuyển nó từ một agent RLM trước đó sang khung agent của công ty, và bỏ phần mô hình tự gọi đệ quy.</p>
+    <p><b>Phân tích nhiều lượt.</b> Dùng bài thử của chính agent trước đó: mười hội thoại, mỗi hội thoại ba câu, mỗi bản chạy một lần, so với điểm đã lưu của nó. Phần tăng đến từ việc sửa lỗi mất câu trả lời, thêm thư viện, giới hạn số bước và viết lại prompt.</p>
+    <p><b>Bộ nhớ.</b> Bảy hội thoại dài với 128 câu DABench, cuối buổi hỏi lại tất cả, mỗi bản chạy một lần. Số câu nhớ đúng tăng từ 29 lên 104. Hội thoại tốn ít hơn 29% thời gian và nhiều hơn 8% token, còn độ chính xác phân tích không đổi đáng kể.</p>
+    <p><b>LongMemEval.</b> Hai mươi câu, mỗi thiết lập chạy một lần: 20% khi không có bộ nhớ, rồi 25%, 50% và 60% khi lưu mỗi 16, 12 và 8 nghìn token. Lần chạy 16 nghìn có nhiều lượt lưu bị lỗi nên điểm đó có thể thấp hơn thực tế. Lưu dày hơn cũng tốn nhiều token hơn hẳn.</p>
+    <p><b>Token và số lần đọc lại.</b> Một hội thoại 12 lượt, từ 19,8 xuống 9,9 nghìn token ở bản cuối. Mô hình chỉ thấy tối đa 24 nghìn token, nên các lượt cũ được gấp lại thành ghi chú ngắn. Ba bản trước đo được 12,2 đến 13,5 nghìn token. Ghi chú chứa luôn kết quả, vì trong 820 hội thoại đã lưu, mô hình được chỉ cách tra lại 271 lần mà không lần nào làm.</p>
+    <p><b>Đánh giá.</b> Câu hỏi từ InfiAgent-DABench và DABStep, cộng câu tự soạn, đều có đáp án chính xác. Ngày 16/10, 107 trên 134 lượt chạy đạt. DABStep, bộ khó nhất, đạt 3/21.</p>
   </div></details>
 </div></section>
 
 <section class="band sun" id="asr"><div class="in two">
   <div class="stack-gap">
-    <h2>Faster Vietnamese speech recognition on CPUs</h2>
-      <p class="when"><b>Dec 2026</b> Personal project</p>
-    <p class="lead">Shrinking an open-source model to 4-bit numbers should make it faster. On a laptop it got slower, because the standard 4-bit code is slow there.</p>
-    <p><b>My role:</b> the speed and compression work. The speech model is another author’s open-source work.</p>
+    <h2>Nhận&nbsp;dạng tiếng&nbsp;Việt nhanh&nbsp;hơn trên&nbsp;CPU</h2>
+      <p class="when"><b>12/2026</b> Dự án cá nhân</p>
+    <p class="lead">Nén một mô hình mã nguồn mở xuống số 4-bit lẽ ra phải chạy nhanh hơn. Trên laptop nó lại chậm đi, vì phần code 4-bit có sẵn chạy chậm ở đó.</p>
+    <p><b>Vai trò:</b> tăng tốc và nén mô hình. Mô hình giọng nói là sản phẩm mã nguồn mở của người khác.</p>
     <ul class="did">
-      <li><b>Cut encoding time by 34% on a laptop and 47% on a server.</b> Rewrote the int4 matrix multiply twice, for AVX2 and for AVX-512 VNNI.</li>
-      <li><b>Sped up the 8-bit model by about 1.3 times on both.</b> Merged a chain of small steps into one activation operator, used at 84 points in the graph.</li>
-      <li><b>Shrank the encoder 5.7 times with the same accuracy.</b> From 263 to 46 MB with GPTQ, keeping the most sensitive 10% of weights at 8 bits. Word error rate is 8.78%, against 8.85% before.</li>
+      <li><b>Giảm thời gian mã hoá 34% trên laptop và 47% trên server.</b> Viết lại phép nhân ma trận int4 hai lần, cho AVX2 và cho AVX-512 VNNI.</li>
+      <li><b>Tăng tốc bản 8-bit khoảng 1,3 lần trên cả hai máy.</b> Gộp một chuỗi bước nhỏ thành một toán tử kích hoạt, dùng ở 84 chỗ trong đồ thị.</li>
+      <li><b>Thu nhỏ encoder 5,7 lần mà độ chính xác vẫn giữ.</b> Từ 263 xuống 46 MB bằng GPTQ, giữ 10% trọng số nhạy nhất ở 8-bit. Tỉ lệ sai từ là 8,78%, trước đó là 8,85%.</li>
     </ul>
     <p class="tags">C++, AVX2, AVX-512 VNNI, ONNX Runtime, GPTQ</p>
-    <details><summary>How it was measured</summary><div>
-      <p>Encoder only, one thread, median of interleaved runs. The laptop has a Ryzen 5 5500U, the server an EPYC Genoa. Error rate on 6,875 clips of read speech.</p>
-      <p>The standard int8 model takes 371 ms on the laptop and 215 ms on the server. VNNI on Intel chips has not been measured with the new int4. The operators run in sherpa-onnx on Windows and Linux.</p>
+    <details><summary>Cách đo</summary><div>
+      <p>Chỉ đo encoder, một luồng, lấy trung vị của các lượt chạy xen kẽ. Laptop dùng Ryzen 5 5500U, server dùng EPYC Genoa. Tỉ lệ sai đo trên 6.875 đoạn đọc.</p>
+      <p>Bản int8 có sẵn mất 371 ms trên laptop và 215 ms trên server. Chưa đo int4 mới với VNNI trên chip Intel. Các toán tử chạy trong sherpa-onnx trên Windows và Linux.</p>
     </div></details>
   </div>
   <figure>
-    <h3>Time to encode 10 seconds of audio</h3>
-    <p class="note" style="margin:22px 0 14px"><b>Laptop CPU, AVX2</b></p>
-    <div class="bars thin" data-bars='[["Original", 67.6, "384 ms"], ["Standard int4", 100.0, "568 ms"], ["Int8, my activation", 50.7, "288 ms"], ["My int4", 44.9, "255 ms", 1]]'></div>
-    <p class="note" style="margin:34px 0 14px"><b>Server CPU, AVX-512 VNNI</b></p>
-    <div class="bars thin" data-bars='[["Original", 60.2, "342 ms"], ["Standard int4", 53.0, "301 ms"], ["My int4", 32.0, "182 ms"], ["Int8, my activation", 29.6, "168 ms", 1]]'></div>
+    <h3>Thời gian mã hoá 10 giây âm thanh</h3>
+    <p class="note" style="margin:22px 0 14px"><b>CPU laptop, AVX2</b></p>
+    <div class="bars thin" data-bars='[["Bản gốc", 67.6, "384 ms"], ["Int4 có sẵn", 100.0, "568 ms"], ["Int8, toán tử của tôi", 50.7, "288 ms"], ["Int4 của tôi", 44.9, "255 ms", 1]]'></div>
+    <p class="note" style="margin:34px 0 14px"><b>CPU server, AVX-512 VNNI</b></p>
+    <div class="bars thin" data-bars='[["Bản gốc", 60.2, "342 ms"], ["Int4 có sẵn", 53.0, "301 ms"], ["Int4 của tôi", 32.0, "182 ms"], ["Int8, toán tử của tôi", 29.6, "168 ms", 1]]'></div>
   </figure>
 </div></section>
 
 <section class="band"><div class="in">
-  <h2>Smaller projects</h2>
+  <h2>Dự án nhỏ hơn</h2>
   <div class="more">
     <article id="serving">
-      <h3>Tuning an LLM server for long prompts</h3>
-      <p class="when"><b>Jul 2026</b> Viettel AI Race</p>
-      <p>Served Qwen3.5-2B with vLLM for a contest that sends 120 requests in bursts, with about 20,000 tokens in each prompt.</p>
+      <h3>Tinh chỉnh server LLM cho prompt dài</h3>
+      <p class="when"><b>7/2026</b> Viettel AI Race</p>
+      <p>Chạy Qwen3.5-2B bằng vLLM cho một cuộc thi gửi 120 yêu cầu dồn dập, mỗi prompt khoảng 20.000 token.</p>
       <ul class="did">
-        <li><b>Raised output from 218 to 774 tokens per second</b> on an RTX 5080, by turning off speculative decoding, making batches smaller and leaving more memory for the KV cache.</li>
-        <li><b>Narrowed down a cache that never helped:</b> it worked for single requests (0.59 to 0.06&nbsp;s) but not under load.</li>
-        <li><b>Built the load tester</b> that replays the 120 requests on schedule and checks speed and accuracy.</li>
+        <li><b>Tăng tốc độ sinh từ 218 lên 774 token mỗi giây</b> trên RTX 5080, bằng cách tắt speculative decoding, giảm kích thước batch và chừa thêm bộ nhớ cho KV cache.</li>
+        <li><b>Khoanh vùng một cache không có tác dụng:</b> chạy tốt với từng yêu cầu lẻ (0,59 xuống 0,06&nbsp;giây) nhưng không giúp gì khi tải cao.</li>
+        <li><b>Viết công cụ thử tải</b> phát lại đúng lịch 120 yêu cầu, kiểm tra cả tốc độ lẫn độ chính xác.</li>
       </ul>
-      <h4>Median wait for the first token, contest grader</h4>
-      <div class="bars thin" data-bars='[["Earlier entry",100,"8.6 s"],["Later entry",32.7,"2.8 s",1]]'></div>
-      <h4>Requests inside both time limits, of 120</h4>
-      <div class="bars thin" data-bars='[["Earlier entry",4.2,"5"],["Later entry",28.3,"34",1]]'></div>
+      <h4>Thời gian chờ token đầu, trung vị</h4>
+      <div class="bars thin" data-bars='[["Bài nộp trước",100,"8,6 giây"],["Bài nộp sau",32.7,"2,8 giây",1]]'></div>
+      <h4>Yêu cầu kịp giờ, trên tổng số 120</h4>
+      <div class="bars thin" data-bars='[["Bài nộp trước",4.2,"5"],["Bài nộp sau",28.3,"34",1]]'></div>
       <p class="tags">vLLM, Docker, Qwen3.5-2B</p>
-      <p class="note">The earlier entry failed the accuracy check and the later one passed. Most requests still missed the limits. I changed several settings at once, so I cannot credit one of them.</p>
     </article>
     <article id="voices">
-      <h3>Six Vietnamese voices</h3>
-      <p class="when"><b>Oct – Nov 2026</b> FPT Telecom</p>
-      <p>Fine-tuned one small text-to-speech model into six different speakers.</p>
+      <h3>Sáu giọng đọc tiếng Việt</h3>
+      <p class="when"><b>10 – 11/2026</b> FPT Telecom</p>
+      <p>Tinh chỉnh một mô hình chuyển văn bản thành giọng nói cỡ nhỏ thành sáu giọng khác nhau.</p>
       <ul class="did">
-        <li><b>Reached 11.7% word error on average</b> with one LoRA per voice on a 127M-parameter model.</li>
-        <li><b>Built 100+ hours of training speech</b> by having a teacher model read 18,000 passages.</li>
-        <li><b>Automated the listening test:</b> a speech recogniser writes down what it hears, and the text is compared with the script.</li>
+        <li><b>Đạt tỉ lệ sai từ trung bình 11,7%</b> với mỗi giọng một LoRA, trên mô hình 127 triệu tham số.</li>
+        <li><b>Tạo hơn 100 giờ giọng đọc để huấn luyện</b> bằng cách cho một mô hình thầy đọc 18.000 đoạn văn.</li>
+        <li><b>Tự động hoá bước nghe thử:</b> một mô hình nhận dạng chép lại những gì nghe được, rồi so với kịch bản.</li>
       </ul>
-      <h4>Word error, the one voice with a “before”</h4>
-      <div class="bars thin" data-bars='[["Before fine-tuning",100,"14.4%"],["After",77.8,"11.2%",1]]'></div>
+      <h4>Tỉ lệ sai từ, giọng duy nhất có số “trước”</h4>
+      <div class="bars thin" data-bars='[["Trước tinh chỉnh",100,"14,4%"],["Sau",77.8,"11,2%",1]]'></div>
       <p class="tags">PyTorch, LoRA, PhoWhisper</p>
-      <p class="note">20 test sentences per voice. The error includes the recogniser’s own mistakes.</p>
-      <h4>Bonus: cloning one narrator’s voice</h4>
-      <p class="when"><b>Dec 2026</b> Personal project</p>
+      <p class="note">20 câu thử cho mỗi giọng. Con số gồm cả lỗi của chính mô hình nhận dạng.</p>
+      <h4>Thêm: nhân bản giọng và lối kể của một người</h4>
+      <p class="when"><b>12/2026</b> Dự án cá nhân</p>
       <ul class="did">
-        <li><b>Cloned one storyteller with LoRA</b> from 2.1 hours of speech, by training 2.8% of the model. About 4% of characters come out wrong in 20 test sentences.</li>
+        <li><b>Học cả chất giọng lẫn cách đọc, nhấn nhá</b> bằng LoRA, từ 2,1 giờ giọng đọc. Clone nhanh từ vài giây mẫu nghe sai cả giọng lẫn lối kể.</li>
+        <li><b>Dạy nhịp ngắt qua dấu câu:</b> sửa 626 dấu phẩy trong lời chép theo đúng chỗ người đọc ngừng, thay vì theo ngữ pháp.</li>
       </ul>
       <p class="tags">VieNeu-TTS, Demucs, Whisper</p>
     </article>
     <article id="cuda">
-      <h3>CUDA kernels, written by hand</h3>
-      <p class="when"><b>Nov – Dec 2026</b> Self-study</p>
-      <p>Found what limits a slow GPU kernel on a GTX 1650, then rewrote it.</p>
+      <h3>Kernel CUDA viết tay</h3>
+      <p class="when"><b>11 – 12/2026</b> Tự học</p>
+      <p>Tìm điều làm một kernel GPU chạy chậm trên GTX 1650, rồi viết lại nó.</p>
       <ul class="did">
-        <li><b>Raised matrix-vector speed to 97% of peak memory bandwidth,</b> level with cuBLAS, with one warp per row.</li>
-        <li><b>Sped up matrix-matrix about 18 times</b> with in-order reads and shared-memory tiles. That is 30% of cuBLAS.</li>
-        <li><b>Sped up transpose 4.1 times</b> with tiles and padding against bank conflicts.</li>
+        <li><b>Đưa phép nhân ma trận với vector lên 97% băng thông bộ nhớ tối đa,</b> ngang cuBLAS, với một warp cho mỗi hàng.</li>
+        <li><b>Tăng tốc nhân hai ma trận khoảng 18 lần</b> nhờ đọc bộ nhớ theo thứ tự và chia ô trong shared memory. Mức này bằng 30% cuBLAS, còn có thể tối ưu thêm.</li>
+        <li><b>Tăng tốc phép chuyển vị 4,1 lần</b> nhờ chia ô và chèn đệm để tránh xung đột bank.</li>
       </ul>
-      <h4>Matrix-vector, GB/s</h4>
-      <div class="bars thin" data-bars='[["Start",17.7,"34"],["Mine",97,"186",1]]'></div>
-      <h4>Matrix-matrix, GFLOP/s</h4>
-      <div class="bars thin" data-bars='[["Start",1.7,"24"],["Mine",30.3,"426",1],["cuBLAS",100,"1,405"]]'></div>
-      <p class="tags">C++, CUDA, roofline analysis</p>
-      <p><a href="https://github.com/NguyenQuocPhu/cuda-kernel-engineering">Code on GitHub</a></p>
-      <p class="note">Course exercises with a given starting kernel.</p>
+      <h4>Ma trận với vector, GB/giây</h4>
+      <div class="bars thin" data-bars='[["Ban đầu",17.7,"34"],["Của tôi",97,"186",1]]'></div>
+      <h4>Ma trận với ma trận, GFLOP/giây</h4>
+      <div class="bars thin" data-bars='[["Ban đầu",1.7,"24"],["Của tôi",30.3,"426",1],["cuBLAS",100,"1.405"]]'></div>
+      <p class="tags">C++, CUDA, phân tích roofline</p>
     </article>
   </div>
 </div></section>
 
 </main>
-
 <footer class="band blue" id="contact"><div class="in">
-  <p>AI tools wrote most of the code in the larger projects. I set the direction, the rules and the tests, and checked the results.</p>
+  <p>Công cụ AI viết phần lớn code trong các dự án lớn. Tôi định hướng, đặt quy tắc và bài kiểm tra, rồi kiểm lại kết quả.</p>
   <div class="links"><a href="mailto:nguyenquocphu01qn@gmail.com">nguyenquocphu01qn@gmail.com</a><a href="https://github.com/NguyenQuocPhu">github.com/NguyenQuocPhu</a></div>
 </div></footer>
 
@@ -375,7 +372,7 @@ function exact(jobs){
 const DAY = [[7,2,720,810,30],[10,3,750,840,20],[10,6,690,810,45],[1,4,900,960,20],[7,4,870,990,45],[10,7,540,630,30],[6,5,480,600,20],[1,5,930,990,30],[1,2,870,930,45]];
 const fresh = () => DAY.map(([x,y,from,to,work])=>({x,y,from,to,work}));
 const $ = id => document.getElementById(id), clock = m => Math.floor(m/60)+':'+String(Math.round(m%60)).padStart(2,'0');
-const PLANS = [['near','Nearest job first',nearest],['time','By appointment time',byTime],['best','Exact search',exact]];
+const PLANS = [['near','Việc gần nhất trước',nearest],['time','Theo giờ hẹn',byTime],['best','Tìm lời giải tối ưu',exact]];
 const COLS=12, ROWS=8, svg=$('city'), calm=matchMedia('(prefers-reduced-motion:reduce)');
 let jobs=fresh(), pick='best', res={}, X, Y, frame=0;
 
@@ -385,8 +382,8 @@ function solve(){
   for(const [id,,f] of PLANS){
     const t=performance.now(); res[id]=f(jobs); const ms=performance.now()-t;
     const n=res[id].stops.filter(s=>s.late>0).length;
-    $('r-'+id).textContent=(n?n+' late':'On time')+', '+res[id].dist+' km';
-    if(id==='best') $('took').textContent='Exact answer found in '+(ms<1?'under 1':Math.round(ms))+' ms';
+    $('r-'+id).textContent=(n?n+' việc trễ':'Đúng giờ')+', '+res[id].dist+' km';
+    if(id==='best') $('took').textContent='Tìm ra lời giải tối ưu trong '+(ms<1?'chưa tới 1':Math.round(ms))+' ms';
   }
 }
 // Streets are the gaps between blocks, so a route is a line along whole kilometres.
@@ -411,7 +408,7 @@ function draw(focus){
   s+=`<circle id="van" r="6" fill="#fff" stroke="#121212" stroke-width="3" cx="-20" cy="-20"/>`;
   r.stops.forEach((st,k)=>{
     const j=jobs[st.i], late=st.late>0, t=clock(j.from)+'–'+clock(j.to), lw=t.length*7.3+12, left=X(j.x)+m+lw+8>w;
-    s+=`<g class="job" tabindex="0" role="button" data-i="${st.i}" aria-label="Stop ${k+1}, expected ${t}, ${late?'late, starts '+clock(st.begin):'starts '+clock(st.begin)}. Arrow keys move it." transform="translate(${X(j.x)} ${Y(j.y)})">
+    s+=`<g class="job" tabindex="0" role="button" data-i="${st.i}" aria-label="Điểm ${k+1}, hẹn ${t}, ${late?'trễ, bắt đầu '+clock(st.begin):'bắt đầu '+clock(st.begin)}. Dùng phím mũi tên để dời." transform="translate(${X(j.x)} ${Y(j.y)})">
       <circle r="24" fill="transparent"/><rect x="${left?-m-lw-3:m+3}" y="-12" width="${lw}" height="24" rx="4" fill="${late?'#ff7a66':'#0d1f96'}"/>
       <text x="${left?-m-lw/2-3:m+3+lw/2}" y="6" text-anchor="middle" style="${late?'fill:#121212':''}">${t}</text>
       <circle class="ring" r="${m}" fill="${late?'#ff7a66':'#fff'}" stroke="#121212" stroke-width="2.5"/><text y="6" text-anchor="middle" style="fill:#121212;font-weight:800;font-size:16px">${k+1}</text></g>`;
@@ -419,7 +416,7 @@ function draw(focus){
   svg.innerHTML=s;
   const pc=v=>Math.max(0,Math.min(100,(v-480)/6));
   $('strip').innerHTML=r.stops.map((st,k)=>st.begin<1080?`<i class="${st.late>0?'l':''}" style="left:${pc(st.begin)}%;width:${pc(st.end)-pc(st.begin)}%">${k+1}</i>`:'').join('');
-  const over=r.stops.filter(st=>st.begin>=1080).length; $('end').textContent='18:00'+(over?', then '+over+' more':'');
+  const over=r.stops.filter(st=>st.begin>=1080).length; $('end').textContent='18:00'+(over?', còn '+over+' việc':'');
   if(focus!=null) svg.querySelector(`[data-i="${focus}"]`).focus();
 }
 function ride(){
@@ -442,7 +439,7 @@ svg.addEventListener('keydown',e=>{ const g=e.target.closest('.job'), d={ArrowLe
 
 for(const g of document.querySelectorAll('.grid')) g.innerHTML=Array.from({length:90},(_,i)=>`<i${i<+g.dataset.n?' class="y"':''}></i>`).join('');
 for(const b of document.querySelectorAll('[data-bars]')) b.innerHTML=JSON.parse(b.dataset.bars).map(([n,p,v,me])=>`<div class="bar${me?' me':''}"><div><span style="all:unset">${n}</span><b>${v}</b></div><span><u style="width:${p}%"></u></span></div>`).join('');
-$('index').innerHTML=[['routing','Routing engine','Sep 2026 – now','421 → 82 ms'],['agent','Data analyst agent on RLM','Sep – Nov 2026','23 → 81% recall'],['asr','Speech recognition on CPUs','Dec 2026','5.7× smaller'],['serving','LLM serving with vLLM','Jul 2026','8.6 → 2.8 s'],['voices','Six Vietnamese voices','Oct – Nov 2026','11.7% error'],['cuda','CUDA kernels','Nov – Dec 2026','97% of peak']].map(([h,n,d,v])=>`<li><a href="#${h}"><span>${n}<small>${d}</small></span><b>${v}</b></a></li>`).join('');
+$('index').innerHTML=[['routing','Xếp tuyến cho kỹ thuật viên','9/2026 – nay','421 → 82 ms'],['agent','Agent phân tích dữ liệu, RLM','9 – 11/2026','nhớ 23 → 81%'],['asr','Nhận dạng giọng nói trên CPU','12/2026','nhỏ hơn 5,7 lần'],['serving','Chạy LLM bằng vLLM','7/2026','8,6 → 2,8 giây'],['voices','Sáu giọng đọc tiếng Việt','10 – 11/2026','sai 11,7% từ'],['cuda','Kernel CUDA','11 – 12/2026','97% tối đa']].map(([h,n,d,v])=>`<li><a href="#${h}"><span>${n}<small>${d}</small></span><b>${v}</b></a></li>`).join('');
 solve(); const seen=new ResizeObserver(()=>draw()); seen.observe(svg); draw(); ride();
 }
 </script>
