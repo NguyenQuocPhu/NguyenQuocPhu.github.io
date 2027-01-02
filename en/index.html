@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nguyễn Quốc Phú</title>
+<meta name="claude:search" content="Portfolio page of six AI and systems projects. It opens with name, job title and an index that shows dates and one result per project, then a playable route-planning map where you drag a job and three planners re-plan the day. Three main projects state the problem, role, results and trade-offs; three smaller ones follow in columns. Cobalt blue and yellow, road-sign lettering.">
+<meta name="description" content="Six projects: route planning, data agents, speech recognition, LLM serving, speech synthesis and GPU kernels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#121212,#f4f4f1);--soft:light-dark(#55565c,#b3b3b0);--rule:light-dark(#d9d9d6,#3a3a3a);--off:light-dark(#dfe1e8,#383a42);--blue:#1f3bea;--mark:light-dark(#1f3bea,#8b9bff);--sun:#ffdf3d;--late:#ff7a66;--mist:light-dark(#eef0f6,#1b1c21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-weight:800;font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:-.025em}
+h2{font-weight:800;font-size:clamp(31px,4.2vw,52px);line-height:1.06;letter-spacing:-.02em;max-width:19ch;text-wrap:balance}
+h3{font-weight:800;font-size:23px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+p{max-width:64ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.in{max-width:1240px;margin-inline:auto}
+.note{font-size:15px;color:var(--soft)}.mist{background:var(--mist)}
+.did{display:grid;align-content:start;gap:12px;max-width:62ch}.did li{padding-left:22px;position:relative}.did li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--mark);border-radius:2px}.blue .did li::before{background:var(--sun)}.did b{font-weight:800}
+.blue{background:var(--blue);color:#fff}.sun{background:var(--sun);color:#121212;--soft:#4a4422;--off:#e5c41f;--rule:#c9ac18;--mark:#121212}
+.big{font-weight:800;font-size:clamp(34px,4vw,50px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px)}
+.stack-gap>*+*{margin-top:18px}
+
+/* first screen */
+.open{padding-block:18px clamp(36px,4vw,56px)}
+.bar-top{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:0 26px;font-weight:600}.bar-top>*{padding-block:10px}
+h1{margin:clamp(14px,2.4vw,30px) 0 clamp(16px,2vw,26px)}
+.title{font-size:clamp(19px,1.9vw,23px);line-height:1.4;max-width:58ch;margin-bottom:clamp(26px,3vw,40px)}
+#index{columns:2;column-gap:clamp(28px,5vw,72px)}
+#index li{break-inside:avoid}
+#index a{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:9px 0 7px;min-height:44px;border-top:1px solid #ffffff55;text-decoration:none;font-weight:600;font-size:18px;line-height:1.3}
+#index a:hover{background:#ffffff1a}#index b{flex:none;font-weight:800;color:var(--sun);white-space:nowrap;font-variant-numeric:tabular-nums}
+.split{display:grid;grid-template-columns:minmax(300px,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);padding-left:max(5vw,18px,calc((100vw - 1240px)/2))}
+.split h2{font-size:clamp(30px,3.2vw,42px)}
+.who{display:flex;flex-direction:column;gap:22px;padding-bottom:36px}
+.who>p{font-size:17px}
+.map{position:relative;background:#1730c9;border-radius:14px 0 0 0;display:flex;flex-direction:column}
+#city{display:block;width:100%;height:clamp(380px,60vh,600px);user-select:none;-webkit-user-select:none}
+#city .job{cursor:grab;touch-action:none}#city .job:active{cursor:grabbing}
+#city text{font:600 14px Overpass,"Segoe UI",sans-serif;fill:#fff}
+#city .job:focus{outline:none}#city .job:focus-visible .ring{stroke:#fff;stroke-width:3}
+.day{padding:4px 22px 18px}
+.strip{position:relative;height:34px;border-radius:6px;background:#0f239c;overflow:hidden}
+.strip i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--sun);color:#121212;font:800 14px/36px Overpass,sans-serif;text-align:center;overflow:hidden}
+.strip i.l{background:var(--late)}
+.hours{display:flex;justify-content:space-between;font-size:14px;margin-top:5px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 10px;font-size:16px;max-width:40ch}
+.plan{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:11px 0;min-height:44px;border-top:1px solid #ffffff55;cursor:pointer}
+.plan:last-of-type{border-bottom:1px solid #ffffff55}
+.plan input{appearance:none;width:20px;height:20px;margin:0;border:2px solid #fff;border-radius:50%}
+.plan input:checked{background:var(--sun);border:5px solid #fff;outline:2px solid var(--sun)}
+.plan b{font-weight:800}.plan span{font-variant-numeric:tabular-nums;text-align:right}
+.acts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:15px}
+button{font:600 16px Overpass,"Segoe UI",sans-serif;min-height:44px;padding:4px 18px 2px;border:2px solid #fff;border-radius:8px;background:none;color:#fff;cursor:pointer}
+button:hover{background:#fff;color:var(--blue)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);padding-left:0;gap:0}.who{display:contents}.who>*{margin:0 max(5vw,18px) 20px;order:1}.who>fieldset,.who>.acts{order:3}.who>fieldset{margin-top:26px}.who>.acts{margin-bottom:36px}.map{border-radius:0;order:2}#city{height:clamp(340px,66vw,480px)}.two{grid-template-columns:minmax(0,1fr)}}
+
+/* routing case */
+.dots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(3px,.6vw,7px);margin:14px 0 12px}
+.grid i{aspect-ratio:1;border-radius:50%;background:var(--off)}.grid i.y{background:var(--mark)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px);margin-top:clamp(44px,6vw,80px);padding-top:32px;border-top:2px solid var(--ink)}
+.facts p:not(.big){margin-top:10px}
+.lead{font-size:20px;line-height:1.45}.tags{font-weight:600;font-size:16px}
+.when{font-size:16px}.stack-gap>h2+.when{margin-top:12px}.when b{font-weight:800;margin-right:10px}
+#index small{display:block;font-size:15px;font-weight:400}
+details{margin-top:18px}summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600;list-style:none;text-decoration:underline;text-underline-offset:.25em}
+summary::-webkit-details-marker{display:none}summary::before{content:"+";font-weight:800;font-size:22px;line-height:1;width:14px;display:inline-block}details[open]>summary::before{content:"–"}
+details>div{display:grid;gap:10px;padding:6px 0 4px;font-size:16px}
+@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(24px,3vw,44px);margin-top:24px}.scale p:not(.big){margin-top:8px}
+.next{margin-top:clamp(44px,6vw,80px)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px clamp(18px,2vw,28px);margin-top:24px;padding:0;list-style:none}
+.flow li{position:relative;border-top:6px solid var(--mark);padding-top:16px;font-size:16px;line-height:1.45}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:-13px;border:10px solid transparent;border-left:14px solid var(--mark);border-right:0}
+.flow b{display:block;font-size:19px;font-weight:800;line-height:1.25}.flow i{display:block;font-style:normal;font-weight:600;margin:2px 0 10px}
+@media(max-width:980px){.scale{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr);gap:0}.flow li{border-top:0;border-left:6px solid var(--mark);padding:0 0 26px 20px}.flow li:last-child{padding-bottom:0}.flow li:not(:last-child)::after{right:auto;left:-13px;top:auto;bottom:-3px;border:10px solid transparent;border-top:14px solid var(--mark);border-bottom:0}}
+
+/* bars */
+.bars{display:grid;gap:18px;align-content:start}
+.bar{display:grid;gap:5px;align-content:start}
+.bar div{display:flex;justify-content:space-between;gap:16px;line-height:1.3}
+.bar div b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar span{display:block;height:26px;background:var(--off);border-radius:4px}
+.bar u{display:block;height:100%;border-radius:4px;background:color-mix(in srgb,var(--mark) 45%,var(--off))}
+.bar.me u{background:var(--mark)}
+.thin .bar span{height:12px}
+
+.named h3{margin-bottom:14px}
+.after{margin-top:clamp(44px,6vw,80px);padding-top:32px;border-top:2px solid var(--ink)}
+.six{row-gap:clamp(36px,4.5vw,60px)}.six .big{font-size:clamp(30px,3.1vw,42px)}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(48px,5vw,64px) clamp(28px,4vw,56px);margin-top:clamp(30px,4vw,48px)}.more article{border-top:2px solid var(--ink);padding-top:22px;scroll-margin-top:16px}.more article>*+*{margin-top:16px}.more .when{margin-top:8px}.more h4{margin:26px 0 0;font-size:16px;font-weight:800}.more h4+.bars{margin-top:12px}.more .note,.more .tags+p{margin-top:8px}
+@media(max-width:980px){.more{grid-template-columns:minmax(0,1fr)}.more article{max-width:680px}}
+/* pictures */
+figure.bars>h3:not(:first-child){margin-top:20px}
+@media(max-width:560px){#index{columns:1}#index a{font-size:17px}}
+footer .links{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:32px;font-weight:600;font-size:clamp(18px,2.2vw,24px)}
+footer a{overflow-wrap:anywhere;padding-block:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.band{padding-block:28px}}
+</style>
+</head>
+<body>
+<header class="blue">
+  <div class="band open"><div class="in">
+    <div class="bar-top"><a href="https://github.com/NguyenQuocPhu">GitHub</a><a href="#contact">Email</a></div>
+    <h1>Nguyễn Quốc Phú</h1>
+    <p class="title"><b>AI Engineer Intern at FPT Telecom.</b> I make planning, speech and language-model systems faster and more accurate, and I measure the results.</p>
+    <nav aria-label="Projects"><ol id="index"></ol></nav>
+  </div></div>
+  <section id="routing" class="split">
+    <div class="who">
+      <h2>Routing engine for thousands of technicians</h2>
+      <p class="when"><b>Sep 2026 – now</b> FPT Telecom</p>
+      <p>Each technician has jobs with promised times, priorities and a shift that ends. The engine picks the jobs that fit, puts them in order, and plans again when something changes.</p>
+      <p><b>My role:</b> main developer. A colleague wrote the first Python service, and DevOps runs Kafka, Redis and the deployment.</p>
+      <fieldset>
+        <legend>Try the problem. Pick a planner, or drag a job.</legend>
+        <div id="plans"></div>
+      </fieldset>
+      <div class="acts"><button id="reset" type="button">Reset the day</button><span id="took" aria-live="polite"></span></div>
+    </div>
+    <div class="map">
+      <svg id="city" role="group" aria-label="City grid with nine jobs and the planned route"></svg>
+      <div class="day">
+        <div class="strip" id="strip" aria-hidden="true"></div>
+        <div class="hours" aria-hidden="true"><span>8:00</span><span>10:00</span><span>12:00</span><span>14:00</span><span>16:00</span><span id="end">18:00</span></div>
+        <p style="font-size:14px;margin-top:8px">A small demo with made-up jobs, not the company’s engine.</p>
+      </div>
+    </div>
+  </section>
+</header>
+
+<main>
+<section class="band"><div class="in">
+  <h3>One day in production, 24 November 2026</h3>
+  <div class="scale">
+    <div><p class="big">~400K</p><p>route requests from the technicians’ app</p></div>
+    <div><p class="big">~144K</p><p>Kafka messages about jobs and technicians</p></div>
+    <div><p class="big">~4,800</p><p>technicians in the field</p></div>
+    <div><p class="big">20 ms</p><p>median time to compute a route, 2.6 s at the 99th percentile (28 November)</p></div>
+  </div>
+  <div class="next">
+    <h3>What happens when a job changes</h3>
+    <ol class="flow">
+      <li><b>Receive</b><i>Kafka</i>A new job or a technician’s move arrives as a message. Messages for the same technician are merged.</li>
+      <li><b>Measure</b><i>OSRM map server</i>Look up road distances between stops, and reuse the ones already known.</li>
+      <li><b>Choose</b><i>C++20 engine</i>Leave out jobs that cannot fit in the shift.</li>
+      <li><b>Order</b><i>C++20 engine</i>Search for the best route, starting from the last one. Keeping appointments ranks above fitting in urgent extra jobs.</li>
+      <li><b>Deliver</b><i>Redis, Kafka, FastAPI</i>Store the route and send it out. The app asks for it through an API.</li>
+    </ol>
+  </div>
+  <div class="two after">
+    <div class="stack-gap">
+      <h3>The solver: from local search to LNS</h3>
+      <ul class="did">
+        <li><b>Solved small days with dynamic programming.</b> It covers every combination of jobs, so each extra job doubles the work. It stops at 12.</li>
+        <li><b>Replaced local search with LNS on busier days.</b> Small swaps got stuck. Large-neighbourhood search (LNS) removes a group of jobs and rebuilds the day, which raised perfect plans from 9 to 58 of 90.</li>
+        <li><b>Refined LNS routes with dynamic programming.</b> It works through the route in short windows and fixes the order inside each one.</li>
+      </ul>
+      <p class="tags">C++20, Python, Kafka, Redis, OSRM</p>
+    </div>
+    <figure>
+      <h3>Test days planned perfectly</h3>
+      <div class="dots" style="margin-top:18px">
+        <div><p class="big">9 of 90</p><div class="grid" data-n="9"></div><p>Local search</p></div>
+        <div><p class="big">58 of 90</p><div class="grid" data-n="58"></div><p>LNS with dynamic programming</p></div>
+      </div>
+    </figure>
+  </div>
+  <div class="facts named six">
+    <div><h3>Speed</h3><p class="big">421 → 82 ms</p><p>Cut the median time per update, mostly by calling the map server less. Continuing from the last route also made the search 2.3 to 2.5 times faster.</p></div>
+    <div><h3>Cached distances</h3><p class="big">1,371 → 502 ms</p><p>Cut the average time to re-plan when a technician moves, by reusing road distances. Map calls fell 47%, and the routes stayed the same.</p></div>
+    <div><h3>Cached routes</h3><p class="big">14% → 47% hits</p><p>Answered more app requests with a route already computed, which cut solver time by 26% in a simulation.</p></div>
+    <div><h3>Late appointments</h3><p class="big">266 → 204</p><p>Reduced dropped late jobs by comparing 14 rules on 400 working days. The chosen rule adds 6% overtime.</p></div>
+    <div><h3>Memory</h3><p class="big">11–17× smaller</p><p>Compressed the job lists cached in Redis without losing data. Peak service memory also fell from 1,015 to 726 MB.</p></div>
+    <div><h3>Throughput and recovery</h3><p class="big">1.4 → 5.3 per s</p><p>One worker now handles almost four times as many job updates. No update was lost in nine failure tests, such as Redis, Kafka or the map server going down.</p></div>
+  </div>
+  <div class="two after">
+    <h3>Trade-offs, from 24 logged experiments</h3>
+    <ul class="did">
+      <li><b>Rejected a shorter search.</b> 300 rounds from scratch ran 1.8 times faster, but 202 of 473 technicians got a worse route.</li>
+      <li><b>Rejected forcing every late job in.</b> It saved 148 jobs instead of 62, but overtime rose 93% instead of 6%.</li>
+      <li><b>Rejected rounded distances.</b> The cache got 6.4 times smaller, but 8 of 12 routes changed.</li>
+      <li><b>Kept a heavier LNS optional.</b> With dynamic programming in every round, the gap on 45-job days fell from 11.7 to 6.9 points in one mode, but rose from 0.33 to 0.83 in the other.</li>
+    </ul>
+  </div>
+  <p class="note" style="margin-top:32px">The four numbers at the top come from production. The improvements were measured in lab replays and simulation.</p>
+  <details><summary>How it was measured</summary><div>
+    <p><b>Production day.</b> Rounded from the service’s own counts. The 20 ms covers only requests that needed a new calculation. Nine in ten finished within about 0.7 s.</p>
+    <p><b>Perfect days.</b> 90 synthetic days of 13 to 15 jobs, small enough to solve exactly. Under 50 ms on average, with 400 rounds. The current version runs 1,000 rounds and matched 30 of 40 other days.</p>
+    <p><b>Why LNS.</b> On 40 more days, choosing the optional jobs with LNS instead of local insertion raised perfect plans from 9 to 33. On 45-job days the gap to a long reference run fell from 59 to 13 points, but the time rose from 104 to 521 ms.</p>
+    <p><b>Speed.</b> 150 real technicians replayed on one CPU. The 95th percentile fell from 2.2 s to 0.8 s.</p>
+    <p><b>Late appointments.</b> Simulated on 400 technician-days. The rule also means 2.5% fewer invoice and collection jobs.</p>
+    <p><b>Caches.</b> Re-planning was timed on 185 real technicians, and all 164 routes that could be compared were identical. The 47% fewer map calls come from a separate replay of 421 messages. The route cache was simulated on 10,906 production results. In 5.1% of its hits, a fresh calculation would have picked a different next job.</p>
+    <p><b>Memory and load.</b> Peak memory over five minutes at 30 messages a second. The failure tests used simulated servers and real job lists, and some messages had to be processed again.</p>
+    <p><b>Two more rejected ideas.</b> Skipping technicians who stand still would have helped only 0.2% of 34,264 messages. Learning job times from data raised on-time jobs by 0.7 points, which could be chance.</p>
+    <p><b>Still open.</b> Whether the routes beat the technicians’ own choices. That needs an A/B test in the field.</p>
+  </div></details>
+</div></section>
+
+<section class="band mist" id="agent"><div class="in">
+  <div class="two">
+    <div class="stack-gap">
+      <h2>Data analyst agent built on RLM</h2>
+      <p class="when"><b>Sep – Nov 2026</b> FPT Telecom</p>
+      <p class="lead">A general chat agent loses track of data in long analyses. Turned it into a data analyst with the idea of Recursive Language Models (RLM): tables stay in Python, and the model explores them by writing code.</p>
+      <p><b>My role:</b> built the data analysis, memory and evaluation.</p>
+      <p class="tags">RLM, TypeScript, Python, OpenViking, Qwen 35B</p>
+    </div>
+    <figure class="bars">
+      <h3>Multi-turn analyses passed</h3>
+      <div class="bars thin" data-bars='[["Earlier RLM agent",80,"8 of 10"],["My first version",20,"2 of 10"],["My final version",100,"10 of 10",1]]'></div>
+      <h3>Earlier results recalled in long chats</h3>
+      <div class="bars thin" data-bars='[["Without memory",22.7,"23%"],["With memory",81.3,"81%",1]]'></div>
+    </figure>
+  </div>
+  <div class="facts named">
+    <div><h3>RLM data analysis</h3><p class="big">17 → 1</p><p>Cut file reloads in a 12-turn analysis by keeping cleaned tables in Python between questions. The prompt is also half as long.</p></div>
+    <div><h3>Long-term memory</h3><p class="big">20 → 60%</p><p>Raised the score on a LongMemEval sample by testing how often to save memories. Every 8k tokens worked best.</p></div>
+    <div><h3>Evaluation</h3><p class="big">52 tasks</p><p>Built a benchmark that runs on the live system. It mixes public questions with traps from real failures.</p></div>
+  </div>
+  <details><summary>How it was measured</summary><div>
+    <p><b>RLM.</b> The idea comes from Zhang, Kraska and Khattab. I moved it from an earlier RLM agent onto the company’s framework, and left out the recursive model calls.</p>
+    <p><b>Multi-turn analyses.</b> The earlier agent’s own test: ten conversations of three questions, one run per version, against its saved score. The gain came from fixing lost answers, adding libraries, limiting steps and rewriting the prompt.</p>
+    <p><b>Memory.</b> Seven long chats with 128 DABench questions, all asked again at the end, one run per version. Recall rose from 29 to 104. Chats took 29% less time and 8% more tokens, and analysis accuracy did not change measurably.</p>
+    <p><b>LongMemEval.</b> Twenty questions, one run per setting: 20% without memory, then 25%, 50% and 60% when saving every 16k, 12k and 8k tokens. Many saves failed in the 16k run, so that score may be too low. Saving more often also costs far more tokens.</p>
+    <p><b>Tokens and reloads.</b> One 12-turn chat, from 19.8k to 9.9k tokens in the final version. The model sees 24k tokens at most, so old turns fold into short notes. Three earlier versions measured 12.2k to 13.5k tokens. Notes carry the results because in 820 saved chats the model was told 271 times how to look them up, and never did.</p>
+    <p><b>Evaluation.</b> Questions from InfiAgent-DABench and DABStep, plus our own, with exact answers. On 16 October, 107 of 134 runs passed. DABStep, the hardest set, passed 3 of 21.</p>
+  </div></details>
+</div></section>
+
+<section class="band sun" id="asr"><div class="in two">
+  <div class="stack-gap">
+    <h2>Faster Vietnamese speech recognition on CPUs</h2>
+      <p class="when"><b>Dec 2026</b> Personal project</p>
+    <p class="lead">Shrinking an open-source model to 4-bit numbers should make it faster. On a laptop it got slower, because the standard 4-bit code is slow there.</p>
+    <p><b>My role:</b> the speed and compression work. The speech model is another author’s open-source work.</p>
+    <ul class="did">
+      <li><b>Cut encoding time by 34% on a laptop and 47% on a server.</b> Rewrote the int4 matrix multiply twice, for AVX2 and for AVX-512 VNNI.</li>
+      <li><b>Sped up the 8-bit model by about 1.3 times on both.</b> Merged a chain of small steps into one activation operator, used at 84 points in the graph.</li>
+      <li><b>Shrank the encoder 5.7 times with the same accuracy.</b> From 263 to 46 MB with GPTQ, keeping the most sensitive 10% of weights at 8 bits. Word error rate is 8.78%, against 8.85% before.</li>
+    </ul>
+    <p class="tags">C++, AVX2, AVX-512 VNNI, ONNX Runtime, GPTQ</p>
+    <details><summary>How it was measured</summary><div>
+      <p>Encoder only, one thread, median of interleaved runs. The laptop has a Ryzen 5 5500U, the server an EPYC Genoa. Error rate on 6,875 clips of read speech.</p>
+      <p>The standard int8 model takes 371 ms on the laptop and 215 ms on the server. VNNI on Intel chips has not been measured with the new int4. The operators run in sherpa-onnx on Windows and Linux.</p>
+    </div></details>
+  </div>
+  <figure>
+    <h3>Time to encode 10 seconds of audio</h3>
+    <p class="note" style="margin:22px 0 14px"><b>Laptop CPU, AVX2</b></p>
+    <div class="bars thin" data-bars='[["Original", 67.6, "384 ms"], ["Standard int4", 100.0, "568 ms"], ["Int8, my activation", 50.7, "288 ms"], ["My int4", 44.9, "255 ms", 1]]'></div>
+    <p class="note" style="margin:34px 0 14px"><b>Server CPU, AVX-512 VNNI</b></p>
+    <div class="bars thin" data-bars='[["Original", 60.2, "342 ms"], ["Standard int4", 53.0, "301 ms"], ["My int4", 32.0, "182 ms"], ["Int8, my activation", 29.6, "168 ms", 1]]'></div>
+  </figure>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Smaller projects</h2>
+  <div class="more">
+    <article id="serving">
+      <h3>Tuning an LLM server for long prompts</h3>
+      <p class="when"><b>Jul 2026</b> Viettel AI Race</p>
+      <p>Served Qwen3.5-2B with vLLM for a contest that sends 120 requests in bursts, with about 20,000 tokens in each prompt.</p>
+      <ul class="did">
+        <li><b>Raised output from 218 to 774 tokens per second</b> on an RTX 5080, by turning off speculative decoding, making batches smaller and leaving more memory for the KV cache.</li>
+        <li><b>Narrowed down a cache that never helped:</b> it worked for single requests (0.59 to 0.06&nbsp;s) but not under load.</li>
+        <li><b>Built the load tester</b> that replays the 120 requests on schedule and checks speed and accuracy.</li>
+      </ul>
+      <h4>Median wait for the first token, contest grader</h4>
+      <div class="bars thin" data-bars='[["Earlier entry",100,"8.6 s"],["Later entry",32.7,"2.8 s",1]]'></div>
+      <h4>Requests inside both time limits, of 120</h4>
+      <div class="bars thin" data-bars='[["Earlier entry",4.2,"5"],["Later entry",28.3,"34",1]]'></div>
+      <p class="tags">vLLM, Docker, Qwen3.5-2B</p>
+    </article>
+    <article id="voices">
+      <h3>Six Vietnamese voices</h3>
+      <p class="when"><b>Oct – Nov 2026</b> FPT Telecom</p>
+      <p>Fine-tuned one small text-to-speech model into six different speakers.</p>
+      <ul class="did">
+        <li><b>Reached 11.7% word error on average</b> with one LoRA per voice on a 127M-parameter model.</li>
+        <li><b>Built 100+ hours of training speech</b> by having a teacher model read 18,000 passages.</li>
+        <li><b>Automated the listening test:</b> a speech recogniser writes down what it hears, and the text is compared with the script.</li>
+      </ul>
+      <h4>Word error, the one voice with a “before”</h4>
+      <div class="bars thin" data-bars='[["Before fine-tuning",100,"14.4%"],["After",77.8,"11.2%",1]]'></div>
+      <p class="tags">PyTorch, LoRA, PhoWhisper</p>
+      <p class="note">20 test sentences per voice. The error includes the recogniser’s own mistakes.</p>
+      <h4>Bonus: cloning one narrator’s voice and delivery</h4>
+      <p class="when"><b>Dec 2026</b> Personal project</p>
+      <ul class="did">
+        <li><b>Learned both the voice and the way of reading</b> with LoRA, from 2.1 hours of speech. Instant cloning from a few seconds got both wrong.</li>
+        <li><b>Taught the pauses through punctuation:</b> changed 626 commas in the transcripts to match where the narrator really stops.</li>
+      </ul>
+      <p class="tags">VieNeu-TTS, Demucs, Whisper</p>
+    </article>
+    <article id="cuda">
+      <h3>CUDA kernels, written by hand</h3>
+      <p class="when"><b>Nov – Dec 2026</b> Self-study</p>
+      <p>Found what limits a slow GPU kernel on a GTX 1650, then rewrote it.</p>
+      <ul class="did">
+        <li><b>Raised matrix-vector speed to 97% of peak memory bandwidth,</b> level with cuBLAS, with one warp per row.</li>
+        <li><b>Sped up matrix-matrix about 18 times</b> with in-order reads and shared-memory tiles. That is 30% of cuBLAS, so there is room to improve.</li>
+        <li><b>Sped up transpose 4.1 times</b> with tiles and padding against bank conflicts.</li>
+      </ul>
+      <h4>Matrix-vector, GB/s</h4>
+      <div class="bars thin" data-bars='[["Start",17.7,"34"],["Mine",97,"186",1]]'></div>
+      <h4>Matrix-matrix, GFLOP/s</h4>
+      <div class="bars thin" data-bars='[["Start",1.7,"24"],["Mine",30.3,"426",1],["cuBLAS",100,"1,405"]]'></div>
+      <p class="tags">C++, CUDA, roofline analysis</p>
+    </article>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="band blue" id="contact"><div class="in">
+  <p>AI tools wrote most of the code in the larger projects. I set the direction, the rules and the tests, and checked the results.</p>
+  <div class="links"><a href="mailto:nguyenquocphu01qn@gmail.com">nguyenquocphu01qn@gmail.com</a><a href="https://github.com/NguyenQuocPhu">github.com/NguyenQuocPhu</a></div>
+</div></footer>
+
+<script>
+{
+const KMH = 24, START = 480, DEPOT = {x:6, y:4};
+const km = (p,q) => Math.abs(p.x-q.x) + Math.abs(p.y-q.y);
+// Drive an order of jobs and record what happens. All times are minutes since midnight.
+function run(jobs, order){
+  let t=START, at=DEPOT, late=0, dist=0; const stops=[];
+  for(const i of order){
+    const j=jobs[i], d=km(at,j), begin=Math.max(t+d*60/KMH, j.from), l=Math.max(0, begin-j.to);
+    stops.push({i, leave:t, arrive:t+d*60/KMH, begin, end:begin+j.work, late:l});
+    t=begin+j.work; late+=l; dist+=d; at=j;
+  }
+  return {order, stops, late, dist};
+}
+function nearest(jobs){
+  const left=new Set(jobs.keys()), order=[]; let at=DEPOT;
+  while(left.size){ let b=-1; for(const i of left) if(b<0||km(at,jobs[i])<km(at,jobs[b])) b=i; left.delete(b); order.push(b); at=jobs[b]; }
+  return run(jobs, order);
+}
+const byTime = jobs => run(jobs, [...jobs.keys()].sort((a,b)=>jobs[a].to-jobs[b].to));
+// Exact dynamic programme over (set of finished jobs, last job). Least total lateness wins, then least distance.
+// Each state keeps every label that is not beaten on time, lateness and distance at once.
+function exact(jobs){
+  const n=jobs.length, full=(1<<n)-1, T=Array.from({length:1<<n},()=>Array.from({length:n},()=>[]));
+  const push=(m,i,p,from)=>{
+    const j=jobs[i], d=km(from,j), begin=Math.max(p.t+d*60/KMH, j.from);
+    const c={t:begin+j.work, late:p.late+Math.max(0,begin-j.to), dist:p.dist+d, i, prev:p};
+    const L=T[m][i];
+    if(L.some(o=>o.t<=c.t&&o.late<=c.late&&o.dist<=c.dist)) return;
+    T[m][i]=L.filter(o=>!(c.t<=o.t&&c.late<=o.late&&c.dist<=o.dist)); T[m][i].push(c);
+  };
+  const root={t:START,late:0,dist:0,i:-1};
+  for(let i=0;i<n;i++) push(1<<i,i,root,DEPOT);
+  for(let m=1;m<full;m++) for(let l=0;l<n;l++) for(const p of T[m][l]) for(let i=0;i<n;i++) if(!(m>>i&1)) push(m|1<<i,i,p,jobs[l]);
+  let best=null; for(const L of T[full]) for(const c of L) if(!best||c.late<best.late-1e-9||(Math.abs(c.late-best.late)<1e-9&&c.dist<best.dist)) best=c;
+  const order=[]; for(let c=best;c.i>=0;c=c.prev) order.unshift(c.i);
+  return run(jobs, order);
+}
+
+const DAY = [[7,2,720,810,30],[10,3,750,840,20],[10,6,690,810,45],[1,4,900,960,20],[7,4,870,990,45],[10,7,540,630,30],[6,5,480,600,20],[1,5,930,990,30],[1,2,870,930,45]];
+const fresh = () => DAY.map(([x,y,from,to,work])=>({x,y,from,to,work}));
+const $ = id => document.getElementById(id), clock = m => Math.floor(m/60)+':'+String(Math.round(m%60)).padStart(2,'0');
+const PLANS = [['near','Nearest job first',nearest],['time','By appointment time',byTime],['best','Exact search',exact]];
+const COLS=12, ROWS=8, svg=$('city'), calm=matchMedia('(prefers-reduced-motion:reduce)');
+let jobs=fresh(), pick='best', res={}, X, Y, frame=0;
+
+$('plans').innerHTML = PLANS.map(([id,name])=>`<label class="plan"><input type="radio" name="plan" id="p-${id}" value="${id}"${id===pick?' checked':''}><b>${name}</b><span id="r-${id}"></span></label>`).join('');
+
+function solve(){
+  for(const [id,,f] of PLANS){
+    const t=performance.now(); res[id]=f(jobs); const ms=performance.now()-t;
+    const n=res[id].stops.filter(s=>s.late>0).length;
+    $('r-'+id).textContent=(n?n+' late':'On time')+', '+res[id].dist+' km';
+    if(id==='best') $('took').textContent='Exact answer found in '+(ms<1?'under 1':Math.round(ms))+' ms';
+  }
+}
+// Streets are the gaps between blocks, so a route is a line along whole kilometres.
+function path(r){
+  let at=DEPOT, d=`M${X(at.x)} ${Y(at.y)}`;
+  r.order.forEach((i,k)=>{ const j=jobs[i]; d+= k%2 ? `V${Y(j.y)}H${X(j.x)}` : `H${X(j.x)}V${Y(j.y)}`; at=j; });
+  return d;
+}
+function draw(focus){
+  const w=svg.clientWidth, h=svg.clientHeight; if(!w) return;
+  const cx=w/COLS, cy=h/ROWS, gap=Math.max(5,Math.min(cx,cy)*.16); X=v=>+(v*cx).toFixed(1); Y=v=>+(v*cy).toFixed(1);
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  let s='';
+  for(let i=0;i<COLS;i++) for(let j=0;j<ROWS;j++){
+    const k=(i*7+j*13+i*j*5)%11, c=['#2440e0','#2a48ec','#1f3ad6','#3352f3'][k%4];
+    s+=`<rect x="${X(i)+gap/2}" y="${Y(j)+gap/2}" width="${cx-gap}" height="${cy-gap}" rx="3" fill="${c}"/>`;
+    if(k%3===0) s+=`<path d="M${X(i)+gap*1.6} ${Y(j)+cy-gap*1.6}V${Y(j)+cy*.45}H${X(i)+cx*.6}V${Y(j)+cy-gap*1.6}Z" fill="#fff" opacity=".07"/>`;
+  }
+  const r=res[pick], d=path(r), m=Math.max(13,Math.min(18,w/42));
+  s+=`<path d="${d}" fill="none" stroke="#0d1f96" stroke-width="10" stroke-linejoin="round" transform="translate(2 3)"/><path id="road" d="${d}" fill="none" stroke="#ffdf3d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s+=`<g transform="translate(${X(DEPOT.x)} ${Y(DEPOT.y)})"><rect x="-11" y="-11" width="22" height="22" rx="4" fill="#fff"/><path d="M-6 1L0-6L6 1V6H-6Z" fill="#1f3bea"/></g>`;
+  s+=`<circle id="van" r="6" fill="#fff" stroke="#121212" stroke-width="3" cx="-20" cy="-20"/>`;
+  r.stops.forEach((st,k)=>{
+    const j=jobs[st.i], late=st.late>0, t=clock(j.from)+'–'+clock(j.to), lw=t.length*7.3+12, left=X(j.x)+m+lw+8>w;
+    s+=`<g class="job" tabindex="0" role="button" data-i="${st.i}" aria-label="Stop ${k+1}, expected ${t}, ${late?'late, starts '+clock(st.begin):'starts '+clock(st.begin)}. Arrow keys move it." transform="translate(${X(j.x)} ${Y(j.y)})">
+      <circle r="24" fill="transparent"/><rect x="${left?-m-lw-3:m+3}" y="-12" width="${lw}" height="24" rx="4" fill="${late?'#ff7a66':'#0d1f96'}"/>
+      <text x="${left?-m-lw/2-3:m+3+lw/2}" y="6" text-anchor="middle" style="${late?'fill:#121212':''}">${t}</text>
+      <circle class="ring" r="${m}" fill="${late?'#ff7a66':'#fff'}" stroke="#121212" stroke-width="2.5"/><text y="6" text-anchor="middle" style="fill:#121212;font-weight:800;font-size:16px">${k+1}</text></g>`;
+  });
+  svg.innerHTML=s;
+  const pc=v=>Math.max(0,Math.min(100,(v-480)/6));
+  $('strip').innerHTML=r.stops.map((st,k)=>st.begin<1080?`<i class="${st.late>0?'l':''}" style="left:${pc(st.begin)}%;width:${pc(st.end)-pc(st.begin)}%">${k+1}</i>`:'').join('');
+  const over=r.stops.filter(st=>st.begin>=1080).length; $('end').textContent='18:00'+(over?', then '+over+' more':'');
+  if(focus!=null) svg.querySelector(`[data-i="${focus}"]`).focus();
+}
+function ride(){
+  cancelAnimationFrame(frame); if(calm.matches) return;
+  const t0=performance.now();
+  const step=now=>{ const road=$('road'), van=$('van'), f=Math.min(1,(now-t0)/9000); if(road&&van){ const p=road.getPointAtLength(road.getTotalLength()*f); van.setAttribute('cx',p.x); van.setAttribute('cy',p.y); } if(f<1) frame=requestAnimationFrame(step); };
+  frame=requestAnimationFrame(step);
+}
+const free=(x,y,i)=>x>0&&x<COLS&&y>0&&y<ROWS&&!(x===DEPOT.x&&y===DEPOT.y)&&!jobs.some((o,k)=>k!==i&&o.x===x&&o.y===y);
+function move(i,x,y,focus){ if((jobs[i].x===x&&jobs[i].y===y)||!free(x,y,i)) return; jobs[i].x=x; jobs[i].y=y; solve(); draw(focus); }
+
+$('plans').addEventListener('change',e=>{ pick=e.target.value; draw(); ride(); });
+$('reset').addEventListener('click',()=>{ jobs=fresh(); solve(); draw(); ride(); });
+let held=-1;
+svg.addEventListener('pointerdown',e=>{ const g=e.target.closest('.job'); if(!g) return; held=+g.dataset.i; svg.setPointerCapture(e.pointerId); cancelAnimationFrame(frame); e.preventDefault(); });
+svg.addEventListener('pointermove',e=>{ if(held<0) return; const b=svg.getBoundingClientRect(); move(held,Math.round((e.clientX-b.left)/b.width*COLS),Math.round((e.clientY-b.top)/b.height*ROWS)); });
+const drop=()=>{ if(held>=0){ held=-1; ride(); } };
+svg.addEventListener('pointerup',drop); svg.addEventListener('pointercancel',drop);
+svg.addEventListener('keydown',e=>{ const g=e.target.closest('.job'), d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]; if(!g||!d) return; e.preventDefault(); const i=+g.dataset.i; move(i,jobs[i].x+d[0],jobs[i].y+d[1],i); });
+
+for(const g of document.querySelectorAll('.grid')) g.innerHTML=Array.from({length:90},(_,i)=>`<i${i<+g.dataset.n?' class="y"':''}></i>`).join('');
+for(const b of document.querySelectorAll('[data-bars]')) b.innerHTML=JSON.parse(b.dataset.bars).map(([n,p,v,me])=>`<div class="bar${me?' me':''}"><div><span style="all:unset">${n}</span><b>${v}</b></div><span><u style="width:${p}%"></u></span></div>`).join('');
+$('index').innerHTML=[['routing','Routing engine','Sep 2026 – now','421 → 82 ms'],['agent','Data analyst agent on RLM','Sep – Nov 2026','23 → 81% recall'],['asr','Speech recognition on CPUs','Dec 2026','5.7× smaller'],['serving','LLM serving with vLLM','Jul 2026','8.6 → 2.8 s'],['voices','Six Vietnamese voices','Oct – Nov 2026','11.7% error'],['cuda','CUDA kernels','Nov – Dec 2026','97% of peak']].map(([h,n,d,v])=>`<li><a href="#${h}"><span>${n}<small>${d}</small></span><b>${v}</b></a></li>`).join('');
+solve(); const seen=new ResizeObserver(()=>draw()); seen.observe(svg); draw(); ride();
+}
+</script>
+</body>
+</html>
